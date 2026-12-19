@@ -1,0 +1,160 @@
+<resources>
+    <string name="app_name">Frapper</string>
+    <string name="app_title">FRAPPER</string>
+
+    <!-- Main -->
+    <string name="lang_pl">PL</string>
+    <string name="lang_en">EN</string>
+    <string name="menu_more">Open menu</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_reset">Reset all canvases</string>
+    <string name="canvas_empty_title">This canvas is empty</string>
+    <string name="canvas_empty_hint">Pick a mode, type a query and tap Run. Swipe sideways to use another of the 4 canvases. On EN cards, long-press a word to hear it on YouGlish.</string>
+    <string name="canvas_position">Canvas %1$d of %2$d</string>
+    <string name="canvas_clear">Clear canvas</string>
+    <string name="canvas_collapse_all">Collapse all</string>
+    <string name="canvas_expand_all">Expand all</string>
+    <string name="canvas_shuffle">Shuffle</string>
+    <string name="canvas_dedupe">Keep unique</string>
+    <string name="canvas_tags">Tags</string>
+    <string name="batch_shuffled">Shuffled · %1$d</string>
+
+    <!-- Tags sheet -->
+    <string name="tags_title">Tags on this canvas</string>
+    <plurals name="tags_subtitle">
+        <item quantity="one">%d unique tag · tap one to search it</item>
+        <item quantity="other">%d unique tags · tap one to search it</item>
+    </plurals>
+    <string name="tags_empty">No tags on this canvas.</string>
+    <string name="tags_copy_all">Copy all</string>
+    <string name="tags_copied">Copied</string>
+    <string name="tags_count">×%1$d</string>
+    <string name="canvas_counts">%1$d / %2$d</string>
+    <plurals name="canvas_counts_description">
+        <item quantity="one">%1$d card, %2$d unique tags</item>
+        <item quantity="other">%1$d cards, %2$d unique tags</item>
+    </plurals>
+
+    <!-- Query panel -->
+    <string name="query_run">Run</string>
+    <string name="query_clear">Clear</string>
+    <string name="query_label">%1$s query</string>
+    <string name="query_hint_tag">Tag, or empty = random</string>
+    <string name="query_hint_tail">Count or tail:count</string>
+    <string name="query_hint_count">How many? Empty = 10</string>
+    <string name="query_hint_slice">ID or ID:count</string>
+    <string name="query_hint_id">Phrase ID</string>
+    <string name="query_hint_date">YYYY-MM-DD</string>
+    <string name="query_show">Show</string>
+    <string name="query_show_count">Show %1$d</string>
+    <string name="date_prev">Previous day</string>
+    <string name="date_next">Next day</string>
+    <string name="date_pick">Pick a date</string>
+    <string name="card_date_search">Show phrases from %1$s</string>
+
+    <!-- Batches -->
+    <string name="batch_label">%1$s · %2$s · %3$s</string>
+    <string name="batch_label_suffix">%1$s · %2$s</string>
+    <string name="batch_loading">loading…</string>
+    <plurals name="batch_results">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <string name="batch_not_found">Not found</string>
+    <string name="batch_not_found_tag">No phrase has this tag.</string>
+    <string name="batch_not_found_other">Nothing matched this query.</string>
+    <string name="batch_invalid">Invalid input</string>
+    <string name="batch_invalid_tail">Use a count or tail:count, like 200:10.</string>
+    <string name="batch_invalid_count">Use a number, like 10.</string>
+    <string name="batch_invalid_slice">Use an ID or ID:count, like 120:20.</string>
+    <string name="batch_invalid_date">Use a past date, like 2026-03-14.</string>
+    <string name="batch_invalid_id">Use a phrase ID, like 1842.</string>
+    <string name="batch_error">Error %1$d</string>
+    <string name="batch_error_detail">The server failed on this query.</string>
+    <string name="batch_network">Network error</string>
+    <string name="batch_network_detail">No answer from the server.</string>
+    <string name="batch_retry">Retry</string>
+
+    <!-- Auth banner -->
+    <string name="auth_banner_title">The server rejected your login</string>
+    <string name="auth_banner_text">The password may have changed. Queries are paused; your cards stay here.</string>
+    <string name="auth_banner_action">Open settings</string>
+
+    <!-- Card -->
+    <string name="card_id">#%1$d</string>
+    <string name="card_collapse">Collapse</string>
+    <string name="card_expand">Expand</string>
+    <string name="card_search_tag">Put tag %1$s in the query</string>
+    <string name="card_seq">Number %1$d on this canvas</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_intro">Enter your Frapper server details to get started.</string>
+    <string name="back">Back</string>
+    <string name="settings_url">Server URL</string>
+    <string name="settings_url_placeholder">https://frapper.example.com</string>
+    <string name="settings_url_hint">HTTPS only</string>
+    <string name="settings_url_error">Server unreachable or invalid URL. HTTPS only.</string>
+    <string name="settings_username">Username</string>
+    <string name="settings_password">Password</string>
+    <string name="settings_show_password">Show password</string>
+    <string name="settings_hide_password">Hide password</string>
+    <string name="settings_test">Test connection</string>
+    <string name="settings_save_continue">Save and continue</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_status_testing">Checking the connection…</string>
+    <string name="settings_status_connected">Connected</string>
+    <string name="settings_status_wrong">Wrong username or password</string>
+    <string name="settings_status_wrong_detail">The server answered, but refused these credentials.</string>
+    <string name="settings_status_unreachable">Can\'t reach the server</string>
+    <string name="settings_status_unreachable_detail">Check the address and your connection.</string>
+    <string name="settings_status_server_error">Unexpected server response</string>
+    <string name="settings_status_server_error_detail">HTTP %1$d. Check the server URL.</string>
+    <string name="settings_status_not_saved">Not saved yet</string>
+    <string name="settings_status_not_saved_detail">Save checks the connection first, then switches the app to these details.</string>
+    <string name="settings_nothing_changed">Nothing changed. Save turns on when you edit a field.</string>
+    <string name="settings_debug">Debug mode</string>
+    <string name="settings_debug_detail">Adds the ID query mode</string>
+    <string name="settings_debug_detail_menu">Adds the ID query mode. Applies right away.</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_sign_out_title">Sign out?</string>
+    <string name="settings_sign_out_text">Saved server address and credentials will be removed from this device.</string>
+    <string name="settings_discard_title">Discard changes?</string>
+    <string name="settings_discard_text">Your new connection details have not been saved. The app keeps using the old ones.</string>
+    <string name="settings_keep_editing">Keep editing</string>
+    <string name="settings_discard">Discard</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_app">Frapper for Android</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="cancel">Cancel</string>
+    <string name="editor_new_title">New phrase</string>
+    <string name="editor_edit_title">Edit #%1$d</string>
+    <string name="editor_close">Close</string>
+    <string name="editor_target">Target</string>
+    <string name="editor_translation">Translation</string>
+    <string name="editor_tag_caption">CONSTRUCTION TAG · FROM TARGET</string>
+    <string name="editor_tag_none">No words highlighted</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_saving">Saving…</string>
+    <string name="editor_discard_new">This new phrase has not been saved.</string>
+    <string name="editor_discard_edit">Your edits to #%1$d have not been saved.</string>
+    <string name="editor_error_auth">The server rejected the login. Open Settings to check it.</string>
+    <string name="editor_error_not_found">This phrase is no longer on the server.</string>
+    <string name="editor_error_http">Save failed (error %1$d).</string>
+    <string name="editor_error_network">Save failed: the server can\'t be reached.</string>
+    <string name="card_edit">Edit phrase #%1$d</string>
+    <string name="card_delete">Delete phrase #%1$d</string>
+    <string name="add_phrase">Add phrase</string>
+    <string name="delete_title">Delete phrase #%1$d?</string>
+    <string name="delete_text">This removes the phrase from the server.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="delete_error_http">Delete failed (error %1$d).</string>
+    <string name="delete_error_network">Delete failed: the server can\'t be reached.</string>
+    <string name="batch_new">New</string>
+    <string name="query_expand">Show query panel</string>
+    <string name="query_collapse">Hide query panel</string>
+    <string name="stats_phrases">PHRASES</string>
+    <string name="stats_max_id">MAX ID</string>
+    <string name="youglish_action">YouGlish:</string>
+    <string name="youglish_no_browser">No browser to open YouGlish.</string>
+</resources>

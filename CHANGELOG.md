@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+- The card feed keeps its place after editing or creating a phrase and after Settings, instead of jumping to the
+  top. A new phrase still goes on top of the canvas, and is shown at once when the feed is at the top.
+
 ## [1.0.0] - 2026-12-20
 
 First release.

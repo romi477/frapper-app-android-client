@@ -48,11 +48,13 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -314,13 +316,35 @@ fun MainContent(
     }
 }
 
+/**
+ * The list item to show first after batches from [seenBatchId] on were added. A query result goes to the top.
+ * A phrase made in the editor keeps the place in the feed, unless the feed was at the top already.
+ */
+internal fun scrollTarget(canvas: Canvas, seenBatchId: Long, firstItem: Int): Int {
+    val added = canvas.batches.filter { it.id >= seenBatchId }
+    if (firstItem == 0 || added.isEmpty() || added.any { !it.created }) return 0
+    // Each created batch is two items: its label and its card.
+    return firstItem + added.size * 2
+}
+
 @Composable
 private fun CanvasList(canvas: Canvas, canQuery: Boolean, actions: MainActions, onQueryFilled: () -> Unit) {
     val listState = rememberLazyListState()
     // The card last touched (its running number): it keeps its outline until another card is touched.
     var activeSeq by rememberSaveable { mutableStateOf<Int?>(null) }
-    // A new batch goes on top: bring it into view (deleting a card must not jump).
-    LaunchedEffect(canvas.nextBatchId) { listState.scrollToItem(0) }
+    // The list leaves the screen while the editor or Settings is open, so what it has already shown is saved:
+    // coming back must not look like a new batch and jump to the top.
+    var seenBatchId by rememberSaveable { mutableLongStateOf(canvas.nextBatchId) }
+    // Read while composing: once the new batch is laid out, the list has already moved on to other indexes.
+    val (firstItem, firstOffset) = remember(canvas.nextBatchId) {
+        Snapshot.withoutReadObservation { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
+    }
+    LaunchedEffect(canvas.nextBatchId) {
+        if (canvas.nextBatchId == seenBatchId) return@LaunchedEffect
+        val target = scrollTarget(canvas, seenBatchId, firstItem)
+        seenBatchId = canvas.nextBatchId
+        listState.scrollToItem(target, if (target == 0) 0 else firstOffset)
+    }
     LazyColumn(
         state = listState,
         contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 72.dp),

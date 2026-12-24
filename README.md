@@ -7,7 +7,7 @@ except the Stories feature.
 
 ## Status
 
-Version 1.0.0. See [CHANGELOG.md](CHANGELOG.md).
+Version 1.0.1. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Requirements
 

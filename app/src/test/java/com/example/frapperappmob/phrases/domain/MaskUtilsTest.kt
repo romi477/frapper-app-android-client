@@ -68,7 +68,9 @@ class MaskUtilsTest {
     fun toggleAndTag() {
         assertEquals("110", MaskUtils.toggle("100", 1))
         assertEquals("000", MaskUtils.toggle("100", 0))
-        assertEquals("Zależy mi", MaskUtils.tag("Zależy mi na tym.", "1100"))
+        assertEquals("zależy mi", MaskUtils.tag("Zależy mi na tym.", "1100"))
+        assertEquals("us go", MaskUtils.tag("Now then, let us go.", "00011"))
+        assertEquals("", MaskUtils.tag("a — b", "010"))
         assertEquals("", MaskUtils.tag("a b", "00"))
     }
 
@@ -83,5 +85,30 @@ class MaskUtilsTest {
         assertEquals("don't", MaskUtils.wordAt("\"don't\"", 2))
         assertEquals(null, MaskUtils.wordAt("a — b", 2))
         assertEquals(null, MaskUtils.wordAt("a", 5))
+    }
+
+    /** The cases of the server's core/tests/test_tags.py. */
+    @Test
+    fun cleanTagFollowsTheServer() {
+        mapOf(
+            "Now then," to "now then",
+            "zdanie." to "zdanie",
+            "bez trzymanki..." to "bez trzymanki",
+            "chciałbym powiedzieć:" to "chciałbym powiedzieć",
+            "well, then;" to "well then",
+            "really?! no…" to "really no",
+            "„mądre głowy”" to "mądre głowy",
+            "(graniczące z pewnością)" to "graniczące z pewnością",
+            "musiałbym być -" to "musiałbym być",
+            "Żaden" to "żaden",
+            "don't" to "don't",
+            "go fishin'." to "go fishin'",
+            "well-known 1,848.5 100%" to "well-known 1,848.5 100%",
+            "..." to "",
+            "-" to "",
+        ).forEach { (raw, clean) ->
+            assertEquals(clean, MaskUtils.cleanTag(raw))
+            assertEquals(clean, MaskUtils.cleanTag(clean))
+        }
     }
 }

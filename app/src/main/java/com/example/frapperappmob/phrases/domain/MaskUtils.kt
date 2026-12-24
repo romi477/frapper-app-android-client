@@ -3,6 +3,9 @@ package com.example.frapperappmob.phrases.domain
 object MaskUtils {
     private val whitespace = Regex("\\s+")
 
+    // Same set as `clean_tag` in frapper_core/tags.py. Apostrophes stay: they belong to words (don't, fishin').
+    private const val TAG_PUNCTUATION = ".,:;!?…\"“”„«»()[]-–—"
+
     /** Same split as the web `rebuildString` and the server's `len(text.split())`. */
     fun words(text: String): List<String> {
         val trimmed = text.trim()
@@ -52,9 +55,13 @@ object MaskUtils {
     fun toggle(mask: String, index: Int): String =
         mask.mapIndexed { i, c -> if (i == index) (if (c == '1') '0' else '1') else c }.joinToString("")
 
-    /** The construction tag the server derives: highlighted words joined by spaces. */
+    /** The construction tag the server derives: highlighted words, cleaned. Empty when nothing is left. */
     fun tag(text: String, mask: String): String =
-        words(text).filterIndexed { i, _ -> mask.getOrNull(i) == '1' }.joinToString(" ")
+        cleanTag(words(text).filterIndexed { i, _ -> mask.getOrNull(i) == '1' }.joinToString(" "))
+
+    /** Server `clean_tag`: lower case words without the punctuation around them. */
+    fun cleanTag(tag: String): String =
+        words(tag.lowercase()).map { word -> word.trim { it in TAG_PUNCTUATION } }.filter { it.isNotEmpty() }.joinToString(" ")
 
     /**
      * The word of [displayText] at character [offset], without the punctuation around it

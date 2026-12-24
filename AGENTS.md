@@ -108,7 +108,8 @@ Mockups and clickable prototype: https://claude.ai/artifact/WEjbWT3sj5PYoVnWvpvA
 - Highlight rendering: a word with mask `1` is styled as a highlight: amber background (like the web `<mark>`) on the target line, a muted gray marker on the translate line (person's decision 2026-12-19). Render with `AnnotatedString`, never HTML.
 - Highlight drawing (visual only; mask and word split unchanged): leading/trailing characters that are not letters or digits stay outside the marker (`mówiąc,` → `mówiąc`); apostrophes and hyphens inside a word stay marked (`don't`, `e-mail`); adjacent highlighted words share one marker across the space, punctuation between them ends it; a punctuation-only word gets no marker. The editor's word picker shows whole words with punctuation.
 - When text is edited, keep existing mask bits by index, pad new words with `0`, truncate removed ones (web `syncMaskArray`).
-- Dedupe (Keep unique), as on the web: top to bottom, a card goes when its phrase (`lang` + `id`) or its normalized `target_tag` was already seen; batches left empty go too. Normalized tag = trimmed, trailing `.,;:!?…` dropped, lower case (web `normalizeBadgeText`).
+- Dedupe (Keep unique), as on the web: top to bottom, a card goes when its phrase (`lang` + `id`) or its normalized `target_tag` was already seen; batches left empty go too. The normalized tag is the clean tag below.
+- Clean tag (`MaskUtils.cleanTag`, same as server `clean_tag` in `core/frapper_core/tags.py` and web `cleanPhraseTag`; keep in sync): lower case, punctuation stripped around each word, apostrophes stay. The server stores and searches clean tags; the app uses it for the editor's tag preview, the badges sheet, dedupe and the tag put in the query field. A typed query is sent as is (the server cleans it). `-` means no tag. Phrase texts and masks do not change.
 
 ## Security
 

@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - The card feed keeps its place after editing or creating a phrase and after Settings, instead of jumping to the
   top. A new phrase still goes on top of the canvas, and is shown at once when the feed is at the top.
+- Tags follow the server's new rule: lower case, no punctuation around any word (`Now then,` becomes `now then`).
+  It applies to the tag preview in the editor, the tags sheet, Keep unique and the tag put in the query field.
+  Phrase texts and highlights do not change.
 
 ## [1.0.0] - 2026-12-20
 

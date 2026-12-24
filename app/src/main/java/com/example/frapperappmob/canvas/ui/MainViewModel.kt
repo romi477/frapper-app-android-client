@@ -200,7 +200,7 @@ class MainViewModel(
      * in the card's language, like the web tag button. The user runs it.
      */
     fun onTagClick(phrase: Phrase) {
-        val tag = phrase.targetTag.trim()
+        val tag = CanvasReducer.badgeKey(phrase.targetTag)
         if (tag.isEmpty() || tag == "-") return
         if (phrase.lang != state.value.lang) onLangChange(phrase.lang)
         local.update { it.copy(mode = QueryMode.TAG, query = tag) }

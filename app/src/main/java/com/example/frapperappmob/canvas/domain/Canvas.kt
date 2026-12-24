@@ -1,6 +1,7 @@
 package com.example.frapperappmob.canvas.domain
 
 import com.example.frapperappmob.phrases.domain.Lang
+import com.example.frapperappmob.phrases.domain.MaskUtils
 import com.example.frapperappmob.phrases.domain.Phrase
 import com.example.frapperappmob.phrases.domain.PhraseQuery
 import com.example.frapperappmob.phrases.domain.QueryMode
@@ -162,13 +163,13 @@ object CanvasReducer {
             val key = badgeKey(card.phrase.targetTag)
             if (key.isEmpty()) return@forEach
             val seen = byKey[key]
-            byKey[key] = seen?.copy(count = seen.count + 1) ?: Badge(card.phrase.targetTag.trim(), card.phrase.lang, 1)
+            byKey[key] = seen?.copy(count = seen.count + 1) ?: Badge(key, card.phrase.lang, 1)
         }
         return byKey.values.toList()
     }
 
-    /** Web `normalizeBadgeText`: trimmed, trailing sentence punctuation dropped, lower case. */
-    fun badgeKey(tag: String): String = tag.trim().trimEnd('.', ',', ';', ':', '!', '?', '…').trim().lowercase()
+    /** Web `cleanPhraseTag`: the clean tag; a tag of punctuation only (`-` means no tag) stays as it is. */
+    fun badgeKey(tag: String): String = MaskUtils.cleanTag(tag).ifEmpty { tag.trim().lowercase() }
 
     private fun mapCards(canvas: Canvas, transform: (Card) -> Card): Canvas = canvas.copy(
         batches = canvas.batches.map { batch ->

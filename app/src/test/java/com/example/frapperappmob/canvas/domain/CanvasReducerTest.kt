@@ -65,10 +65,10 @@ class CanvasReducerTest {
     }
 
     @Test
-    fun badgesCountDuplicatesAndKeepFirstSpelling() {
-        val c = canvasOf(listOf(tagged(1, "Zależy mi na"), tagged(2, "zależy mi na!"), tagged(3, " "), tagged(4, "Warto")))
+    fun badgesCountDuplicatesAndShowCleanTags() {
+        val c = canvasOf(listOf(tagged(1, "Zależy, mi na"), tagged(2, "„zależy mi na!”"), tagged(3, " "), tagged(4, "Warto"), tagged(5, "-")))
         assertEquals(
-            listOf(Badge("Zależy mi na", Lang.PL, 2), Badge("Warto", Lang.PL, 1)),
+            listOf(Badge("zależy mi na", Lang.PL, 2), Badge("warto", Lang.PL, 1), Badge("-", Lang.PL, 1)),
             CanvasReducer.badges(c),
         )
     }
